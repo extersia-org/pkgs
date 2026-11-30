@@ -13,13 +13,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "hostling-frontend";
-  version = "0.5.0-unstable-2026-11-27";
+  version = "0.5.0-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "BatteredBunny";
     repo = "hostling";
-    rev = "24520671324aa16ac8ac16206c1b2c7f269fa259";
-    hash = "sha256-Rbmyot8qWevDaKFmMjCUMfh0flgwoEWvKSTqhzHa4Zk=";
+    rev = "334c3e12e8943d6cb7492917b1c984a025b3d416";
+    hash = "sha256-XrzO3VkKqr/vr8p7+fPAMq65W2nXUlmJ9XoMzG5mtlk=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/frontend";
