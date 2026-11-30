@@ -1,0 +1,69 @@
+diff --git a/oauth/atproto/atproto.go b/oauth/atproto/atproto.go
+index 2cd49c7..f945455 100644
+--- a/oauth/atproto/atproto.go
++++ b/oauth/atproto/atproto.go
+@@ -18,6 +18,7 @@ import (
+ 	"net/url"
+ 	"os"
+ 	"slices"
++	"sync"
+ 	"time"
+ )
+ 
+@@ -32,6 +33,15 @@ type AuthService struct {
+ 	callbackUrl    string
+ 	logger         *log.Logger
+ 	allowedDids    []string
++
++	// sessions caches one *oauth.ClientSession per (DID, session ID).
++	// indigo serialises token refresh with a lock on the ClientSession itself,
++	// so concurrent callers (e.g. the Spotify and Last.fm pollers publishing
++	// "playing now" for the same user) must share the same object. Otherwise
++	// each resumes its own copy from the DB, both refresh with the same
++	// single-use refresh token, and the PDS revokes the whole token family.
++	sessionsMu sync.Mutex
++	sessions   map[string]*oauth.ClientSession
+ }
+ 
+ func NewATprotoAuthService(database *db.DB, sessionManager *session.Manager, clientSecretKey string, clientId string, callbackUrl string, clientSecretId string, allowedDids []string) (*AuthService, error) {
+@@ -80,7 +90,7 @@ func (a *AuthService) GetATProtoClient(accountDID string, sessionID string, ctx
+ 		return nil, err
+ 	}
+ 
+-	oauthSess, err := a.clientApp.ResumeSession(ctx, did, sessionID)
++	oauthSess, err := a.resumeSession(ctx, did, sessionID)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -89,6 +99,31 @@ func (a *AuthService) GetATProtoClient(accountDID string, sessionID string, ctx
+ 
+ }
+ 
++// resumeSession returns the shared ClientSession for (did, sessionID), loading
++// it from the store on first use. The lock is held across the load so two
++// callers racing on a cold cache cannot end up with separate copies.
++func (a *AuthService) resumeSession(ctx context.Context, did syntax.DID, sessionID string) (*oauth.ClientSession, error) {
++	key := did.String() + "/" + sessionID
++
++	a.sessionsMu.Lock()
++	defer a.sessionsMu.Unlock()
++
++	if sess, ok := a.sessions[key]; ok {
++		return sess, nil
++	}
++
++	sess, err := a.clientApp.ResumeSession(ctx, did, sessionID)
++	if err != nil {
++		return nil, err
++	}
++
++	if a.sessions == nil {
++		a.sessions = make(map[string]*oauth.ClientSession)
++	}
++	a.sessions[key] = sess
++	return sess, nil
++}
++
+ func (a *AuthService) HandleLogin(w http.ResponseWriter, r *http.Request) {
+ 	handle := r.URL.Query().Get("handle")
+ 	if handle == "" {

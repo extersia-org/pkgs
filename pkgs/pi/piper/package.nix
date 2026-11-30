@@ -5,7 +5,7 @@
   fetchFromGitHub,
   nix-update-script,
 }:
-buildGoLatestModule (finalAttrs: {
+buildGoLatestModule {
   pname = "piper";
   version = "0.2.3-unstable-2026-11-26";
 
@@ -15,6 +15,8 @@ buildGoLatestModule (finalAttrs: {
     rev = "6721cd8405c98c2c7354b8bbef58ee4d74c7eb58";
     hash = "sha256-MJ8Ofj/+HxM4gW92W6Moi5yEYCOgcqNbAiQs9/Y+j9k=";
   };
+
+  patches = [ ./share-oauth-session.patch ];
 
   vendorHash = "sha256-0CAKzBBARoHSqDv34Xx3Yek6r33Exhrhvn+FzGlby14=";
 
@@ -53,4 +55,4 @@ buildGoLatestModule (finalAttrs: {
     maintainers = with lib.maintainers; [ isabelroses ];
     mainProgram = "piper";
   };
-})
+}
