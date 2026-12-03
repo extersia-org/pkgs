@@ -11,17 +11,17 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "xdg-desktop-portal-gtk4";
-  version = "1.7.0";
+  version = "1.7.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "JohnRTitor";
     repo = "xdg-desktop-portal-gtk4";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Wl9ZHxN8QzYkmPjn99/A3dGTQWv8YtcF48Y9pamnKUI=";
+    hash = "sha256-c0LT2vv9bgZORVvPlWiPFMuDVvdOYOOJs0n+ir5v+ko=";
   };
 
-  cargoHash = "sha256-n7ROoP7L6ebiEUv3e8cwO4F6RLhuX3tVvnYqwcE2XG0=";
+  cargoHash = "sha256-K+XMYLnrxRpokyyWHg/GrrsuDplMbGwiPTr/OFcAPtQ=";
 
   nativeBuildInputs = [
     pkg-config
