@@ -29,15 +29,15 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "t3code-server";
-  version = "0.1.14-nightly.20261202.5611-unstable-2026-12-02";
+  version = "0.1.14-nightly.20261203.5677-unstable-2026-12-03";
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pingdotgg";
     repo = "t3code";
-    rev = "ab65cddd26dcd4c7fc6f08338bc63801f108b47d";
-    hash = "sha256-+U5oNlU3ZMlBwjg9VF4lNwS4mpi6wRJ+f2GAZBOopWk=";
+    rev = "ecfddbfa1625fac865827a21660ecdd7cdadc6bc";
+    hash = "sha256-/0piltYvdOEQGovB3GvMZ55FnMR7WGDcraKqUtP72GE=";
   };
 
   postPatch = ''
@@ -112,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
     fetcherVersion = 5;
-    hash = "sha256-Hf2gJIRuYNqfeqezki1cvZcN9QxWPHBeV0QKsnFcWoQ=";
+    hash = "sha256-vaZ2mPrUhcC/mKqOSBmg651BoNcXpeShytg2sQF2/RM=";
   };
 
   buildPhase = ''
