@@ -7,18 +7,22 @@
 }:
 buildGoLatestModule {
   pname = "piper";
-  version = "0.2.3-unstable-2026-11-26";
+  version = "0.3.0-unstable-2026-12-04";
 
   src = fetchFromGitHub {
     owner = "teal-fm";
     repo = "piper";
-    rev = "6721cd8405c98c2c7354b8bbef58ee4d74c7eb58";
-    hash = "sha256-MJ8Ofj/+HxM4gW92W6Moi5yEYCOgcqNbAiQs9/Y+j9k=";
+    rev = "fd2dea5581076ee6ea582e4735de3b58322cdbfa";
+    hash = "sha256-CwCBVr8RyjlyQk3J9uTG7eZUcRpi34PI3A9yZaJ94m0=";
   };
 
-  patches = [ ./share-oauth-session.patch ];
+  postPatch = ''
+    if ! patch --force --reverse --silent --dry-run -p1 < ${./share-oauth-session.patch} >/dev/null 2>&1; then
+      patch --force --forward -p1 < ${./share-oauth-session.patch}
+    fi
+  '';
 
-  vendorHash = "sha256-0CAKzBBARoHSqDv34Xx3Yek6r33Exhrhvn+FzGlby14=";
+  vendorHash = "sha256-uMDAPGy+C050sBYY2HAABYv4/sF06253p3jITFS44Wc=";
 
   nativeBuildInputs = [
     tailwindcss_4
