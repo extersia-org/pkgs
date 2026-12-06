@@ -65,7 +65,7 @@
 
       # a raw unfilted scope of packages
       legacyPackages = forAllSystems outputSystems (
-        pkgs: (import ./default.nix { inherit pkgs; }).packages
+        pkgs: removeAttrs (import ./default.nix { inherit pkgs; }).packages [ "packages" ]
       );
 
       hydraJobs = forAllSystems cachedSystems (
