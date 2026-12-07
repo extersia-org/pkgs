@@ -1,13 +1,13 @@
 { makeVicinaeExtension, fetchFromGitHub }:
 makeVicinaeExtension {
   extName = "bluetooth";
-  version = "0-unstable-2026-11-04";
+  version = "0-unstable-2026-11-20";
 
   src = fetchFromGitHub {
     owner = "vicinaehq";
     repo = "extensions";
-    rev = "181904331f5289b53ee3443f98cfa5441d399f35";
-    hash = "sha256-UR269g8GwB5jywGcxqViVscjl8gtvRO9XjtCoGnUbSs=";
+    rev = "85282aa0fee6a3b8563db89f1874833c9e33e231";
+    hash = "sha256-XMuPu1ycx4aXiBuxwabMSAMYGhimZaEvfkPSf0GgneY=";
   };
 
   npmDepsHash = "sha256-F/vURwdEPwzZwlS4j0lGV8aN7VDGmdiV+WCy2vXN2Eo=";
