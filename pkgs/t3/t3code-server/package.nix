@@ -29,16 +29,23 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "t3code-server";
-  version = "0.1.15-nightly.20261206.5838-unstable-2026-12-06";
+  version = "0.1.16-nightly.20261208.5905-unstable-2026-12-08";
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pingdotgg";
     repo = "t3code";
-    rev = "fe16dee034bd6e292f0e62f532283362459a8a1c";
-    hash = "sha256-DqN7sxrCwyT0ojgvwAWu5cw6GdYhgWB0Js4blWgy9R4=";
+    rev = "44d60bfbebc895a4170077cbf6070dcc69e4e0ea";
+    hash = "sha256-1uGZV9CBx+ICe6sU+ff+rkwNncwWSVhd0nENorOEVpI=";
   };
+
+  patches = [
+    # Upstream merge 44d60bf moved undici to the pnpm catalog without
+    # regenerating pnpm-lock.yaml, which breaks `--frozen-lockfile`.
+    # Drop once upstream refreshes the lockfile.
+    ./undici-catalog-lockfile.patch
+  ];
 
   postPatch = ''
     # This package serves the browser client, not the Electron desktop client.
@@ -109,10 +116,11 @@ stdenv.mkDerivation (finalAttrs: {
       pname
       version
       src
+      patches
       pnpmWorkspaces
       ;
     fetcherVersion = 5;
-    hash = "sha256-4evNtmj1i5EIoPMdO8OTyfEqfSTy0pYgCz8yokoJSp8=";
+    hash = "sha256-6OMKYYYgpTsWFfKqO/B8DgeBtD6LqFnMkQZvSOP6fMo=";
   };
 
   buildPhase = ''

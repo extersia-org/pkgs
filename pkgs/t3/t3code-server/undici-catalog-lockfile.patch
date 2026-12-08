@@ -1,0 +1,23 @@
+diff --git i/pnpm-lock.yaml w/pnpm-lock.yaml
+index daeec996..ddffdac1 100644
+--- i/pnpm-lock.yaml
++++ w/pnpm-lock.yaml
+@@ -309,6 +309,9 @@ catalogs:
+     tldts:
+       specifier: 7.4.2
+       version: 7.4.2
++    undici:
++      specifier: 8.12.4
++      version: 8.12.4
+     unified:
+       specifier: 11.0.5
+       version: 11.0.5
+@@ -1226,7 +1229,7 @@ importers:
+         specifier: 0.4.1
+         version: 0.4.1
+       undici:
+-        specifier: 8.12.4
++        specifier: 'catalog:'
+         version: 8.12.4
+       yaml:
+         specifier: ^2.9.0
