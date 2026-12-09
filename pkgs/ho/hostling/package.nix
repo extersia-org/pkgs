@@ -7,16 +7,16 @@
 }:
 buildGoLatestModule {
   pname = "hostling";
-  version = "0.5.0-unstable-2026-12-04";
+  version = "0.5.0-unstable-2026-12-08";
 
   src = fetchFromGitHub {
     owner = "BatteredBunny";
     repo = "hostling";
-    rev = "e96a7bc571f67644fca554f486b86420769d33ab";
-    hash = "sha256-EqwVJxXaiP9m3svbaFWRmIeIGC84RftG8+JBZhM3Sy0=";
+    rev = "a5d3318a43de3ea9b49f9c35c4bec069cc5857d7";
+    hash = "sha256-4+4D5OVB5+oi4ngRX/r6Gpo0vxI60CHwavot9wtPgtY=";
   };
 
-  vendorHash = "sha256-AJLZd7KmQXvlIJCrLb69bW909gwkp1Igv8RYBiobAJI=";
+  vendorHash = "sha256-pa11BSji/cQ7WXzva5lEDuu4PBhDDmrZMuD2CZehXMM=";
 
   excludedPackages = [ "frontend" ];
 
