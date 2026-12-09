@@ -16,8 +16,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "isabelroses";
     repo = "website";
-    rev = "1621c25690df642c1870a056d5ab68e6b233773d";
-    hash = "sha256-Ov2rdwDAjqhHwX66MCIXiwmnNJ9pSBGlCbCjrmSnMTk=";
+    rev = "42c2c9bf5fbc7a9ac1f244b61d062fa63e3394b7";
+    hash = "sha256-WUysR6n3MS7JJllpZGLUF9586EkjZoSZOnemo6+fyB4=";
   };
 
   nativeBuildInputs = [
