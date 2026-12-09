@@ -13,13 +13,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "hostling-frontend";
-  version = "0.5.0-unstable-2026-12-04";
+  version = "0.5.0-unstable-2026-12-08";
 
   src = fetchFromGitHub {
     owner = "BatteredBunny";
     repo = "hostling";
-    rev = "e96a7bc571f67644fca554f486b86420769d33ab";
-    hash = "sha256-EqwVJxXaiP9m3svbaFWRmIeIGC84RftG8+JBZhM3Sy0=";
+    rev = "a5d3318a43de3ea9b49f9c35c4bec069cc5857d7";
+    hash = "sha256-4+4D5OVB5+oi4ngRX/r6Gpo0vxI60CHwavot9wtPgtY=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/frontend";
@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-9jgh6ecgWVZCupWI0/mTo5m+tU9R/j+4P332UP+KdRE=";
+    hash = "sha256-9OPcu3C9vSjypghNf8YwCsGM33nS5CTkDvCDTmA4zt0=";
   };
 
   buildPhase = ''
