@@ -11,13 +11,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "isabelroses-website";
-  version = "0-unstable-2026-12-09";
+  version = "0-unstable-2026-12-11";
 
   src = fetchFromGitHub {
     owner = "isabelroses";
     repo = "website";
-    rev = "42c2c9bf5fbc7a9ac1f244b61d062fa63e3394b7";
-    hash = "sha256-WUysR6n3MS7JJllpZGLUF9586EkjZoSZOnemo6+fyB4=";
+    rev = "85d56b19148aff90b35511772594ec8cdb779862";
+    hash = "sha256-GOjbBhtbj71/+xLH5MafC+zTN4U5Wgv0td4cfu1Ws/s=";
   };
 
   nativeBuildInputs = [
@@ -29,7 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-L5A1tf33tRWgQDFZNOOoMyKH6eSyMSnRI0+rcDVrCJM=";
+    hash = "sha256-Ve7nEhW+1KaagUgh0SxG1K+zrHMe7P4MswZNCwpJtIA=";
     fetcherVersion = 5;
   };
 
