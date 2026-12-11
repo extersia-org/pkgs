@@ -51,11 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
     # This package serves the browser client, not the Electron desktop client.
     substituteInPlace apps/web/src/main.tsx \
       --replace-fail \
-        'import { isElectron } from "./env";' \
-        "" \
-      --replace-fail \
-        ${lib.escapeShellArg "    ? isElectron\n      ? import(\"./components/clerk/ElectronManagedAuthShell\")\n      : import(\"./components/clerk/BrowserManagedAuthShell\")"} \
-        ${lib.escapeShellArg "    ? import(\"./components/clerk/BrowserManagedAuthShell\")"}
+        ${lib.escapeShellArg "  ? isElectron\n    ? import(\"./components/clerk/ElectronManagedAuthShell\")\n    : import(\"./components/clerk/BrowserManagedAuthShell\")"} \
+        ${lib.escapeShellArg "  ? import(\"./components/clerk/BrowserManagedAuthShell\")"}
 
     substituteInPlace apps/server/src/preview/PreviewBrowser.ts \
       --replace-fail \
