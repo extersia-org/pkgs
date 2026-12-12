@@ -7,13 +7,13 @@
 }:
 buildGoLatestModule {
   pname = "piper";
-  version = "0.3.1-unstable-2026-12-09";
+  version = "0.4.0-unstable-2026-12-11";
 
   src = fetchFromGitHub {
     owner = "teal-fm";
     repo = "piper";
-    rev = "caeb5817b822f24148af503e4496c1b857f83e0e";
-    hash = "sha256-CbRK+vDkIZnc5S/OLs/03XhDnM75XSjp61CwGRUs9YQ=";
+    rev = "bfbec0c6d4fc4a839127018768f19c342272ddd2";
+    hash = "sha256-PYy/vrGFLHRpVveFa32UlM91jV9Hth/Ublwp84qMEZA=";
   };
 
   postPatch = ''
