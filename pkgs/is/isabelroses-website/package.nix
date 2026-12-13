@@ -11,13 +11,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "isabelroses-website";
-  version = "0-unstable-2026-12-11";
+  version = "0-unstable-2026-12-12";
 
   src = fetchFromGitHub {
     owner = "isabelroses";
     repo = "website";
-    rev = "85d56b19148aff90b35511772594ec8cdb779862";
-    hash = "sha256-GOjbBhtbj71/+xLH5MafC+zTN4U5Wgv0td4cfu1Ws/s=";
+    rev = "d9c609d0015ba4aff64461989b8d6864acea80c0";
+    hash = "sha256-XR4UAnBEkOql4yKzRZmb7UVoMISheDBybEPlyUxNnw4=";
   };
 
   nativeBuildInputs = [
