@@ -29,7 +29,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "t3code-server";
-  version = "0.1.16-unstable-2026-12-12";
+  version = "0.1.17-nightly.20261213.6145-unstable-2026-12-12";
   strictDeps = true;
   __structuredAttrs = true;
 
