@@ -29,15 +29,15 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "t3code-server";
-  version = "0.1.17-nightly.20261214.6195-unstable-2026-12-12";
+  version = "android-beta-866-unstable-2026-12-15";
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pingdotgg";
     repo = "t3code";
-    rev = "1d5700a6ccb3b70c4006aa042b167f0f404aa879";
-    hash = "sha256-zDBW2zsKyj7RK47I8R9737ZpqI9Tcgcd52BOQIHCy74=";
+    rev = "605ef8faf4cdd07f21e13d12c084d04a1f99845d";
+    hash = "sha256-Dt/7vHmnZSA0QqSv9V9Cs8mmf/Xc3edigGf0AcEEcRw=";
   };
 
   patches = [
@@ -117,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
     fetcherVersion = 5;
-    hash = "sha256-fJ9dhs2o5XRxM+J6AlUISdTVxuBSFnofTlfxTENMjDQ=";
+    hash = "sha256-SADYDla44unQXG8VBbeQffFi4TkTEsZbBRU+0xti7vA=";
   };
 
   buildPhase = ''
@@ -194,8 +194,6 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     updateScript = nix-update-script {
       extraArgs = [
-        "--version"
-        "branch=maria/redesign/6-workspace-panes"
         "--version-regex"
         "^v([0-9]+[.][0-9]+[.][0-9]+.*)$"
         "--subpackage"
