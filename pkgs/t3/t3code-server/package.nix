@@ -29,15 +29,15 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "t3code-server";
-  version = "android-beta-866-unstable-2026-12-15";
+  version = "0.1.17-nightly.20261216.6329";
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pingdotgg";
     repo = "t3code";
-    rev = "605ef8faf4cdd07f21e13d12c084d04a1f99845d";
-    hash = "sha256-Dt/7vHmnZSA0QqSv9V9Cs8mmf/Xc3edigGf0AcEEcRw=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-10vwzvvAsTFqTEYl6YOT0bpQOqmyOZNLn/JoTrOdW64=";
   };
 
   patches = [
@@ -124,11 +124,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preBuild
 
     export pnpm_config_verify_deps_before_run=false
-    node scripts/update-release-package-versions.ts ${
-      lib.head (lib.splitString "-" finalAttrs.version)
-      + "-nightly."
-      + lib.last (lib.splitString "-unstable-" finalAttrs.version)
-    }
+    node scripts/update-release-package-versions.ts ${finalAttrs.version}
 
     export npm_config_nodedir=${nodejs}
     pnpm rebuild --pending "''${pnpmInstallFlags[@]}" --filter '!@t3tools/monorepo'
@@ -194,8 +190,11 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     updateScript = nix-update-script {
       extraArgs = [
+        # Track upstream nightly tags (e.g. v0.1.17-nightly.20261216.6329); the
+        # regex keeps out unrelated prerelease tags such as android-beta-*.
+        "--version=unstable"
         "--version-regex"
-        "^v([0-9]+[.][0-9]+[.][0-9]+.*)$"
+        "^v([0-9.]+-nightly[.][0-9]+[.][0-9]+)$"
         "--subpackage"
         "resourceMonitor"
       ];
