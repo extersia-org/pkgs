@@ -6,10 +6,10 @@ makeVicinaeExtension {
   src = fetchFromGitHub {
     owner = "raycast";
     repo = "extensions";
-    rev = "588f6fe248482f5be8b6016f8da7526176aa00c8";
-    hash = "sha256-0rFQT/PEwOnOEuQOJFIXvM/wzbtfcspr6Lzb9SMvLRg=";
+    rev = "f50b00984598cb6a784910f6245cabc5e1ef020a";
+    hash = "sha256-eLr/diRl5Umgnjadtcqbzw88mGyeuuXCyeKJRsNRNKk=";
     sparseCheckout = [ "/extensions/pdsls" ];
   };
 
-  npmDepsHash = "sha256-rSOSwLKM1Lcu5foAGPV7rHLmWIXyGm8IGqsRS4zAnR0=";
+  npmDepsHash = "sha256-SRbrBhgBcA4sqbjIWHMBeSCxUeWmzjkkDB/NkWw2T28=";
 }
