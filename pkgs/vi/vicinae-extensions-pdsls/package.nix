@@ -6,7 +6,7 @@ makeVicinaeExtension {
   src = fetchFromGitHub {
     owner = "raycast";
     repo = "extensions";
-    rev = "10eae525da1d147407d03232224f1a39d46134ba";
+    rev = "0f9c8afcab647975ccd5de150bd46c84b4d8e476";
     hash = "sha256-eLr/diRl5Umgnjadtcqbzw88mGyeuuXCyeKJRsNRNKk=";
     sparseCheckout = [ "/extensions/pdsls" ];
   };
