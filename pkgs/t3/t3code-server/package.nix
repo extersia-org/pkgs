@@ -29,7 +29,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "t3code-server";
-  version = "0.1.19-nightly.20261227.6898";
+  version = "0.1.19-nightly.20261228.6952";
   strictDeps = true;
   __structuredAttrs = true;
 
@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "pingdotgg";
     repo = "t3code";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GDgROZFi+5n0Eb52etf6uXlQzs711vX7DbtbCJ0r6jI=";
+    hash = "sha256-0qmm9rAeiXv/+/vtt2qA+2jZwzumNiodrvros0a/d2U=";
   };
 
   patches = [
@@ -117,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
     fetcherVersion = 5;
-    hash = "sha256-liUoHe08X67Qpxoyzwkasuu4kV7Q6rvXg+3xqmmbUgw=";
+    hash = "sha256-sFYJ72LDNnMk4SgOmunNhhEgUZ0Sss+9GvCu7qyJkCM=";
   };
 
   buildPhase = ''
@@ -190,7 +190,7 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     updateScript = nix-update-script {
       extraArgs = [
-        # Track upstream nightly tags (e.g. v0.1.19-nightly.20261227.6898); the
+        # Track upstream nightly tags (e.g. v0.1.19-nightly.20261228.6952); the
         # regex keeps out unrelated prerelease tags such as android-beta-*.
         "--version=unstable"
         "--version-regex"
