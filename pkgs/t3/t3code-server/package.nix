@@ -68,16 +68,36 @@ stdenv.mkDerivation (finalAttrs: {
 
     # Strip telemetry: replace the PostHog/ingest.t3.codes analytics service with
     # a no-op so it never reads ~/.codex/auth.json or ~/.claude.json for identity
-    # hashing, and never phones home.
+    # hashing, and never phones home. The build does not typecheck, so this must
+    # list every member of the AnalyticsService interface: a missing one crashes
+    # at startup with "Fiber.runLoop: Not a valid effect: undefined".
     substituteInPlace apps/server/src/telemetry/AnalyticsService.ts \
       --replace-fail \
         'export const layer = Layer.effect(AnalyticsService, make);' \
-        'export const layer = Layer.succeed(
+        'const strippedStatus: ServerTelemetryStatus = {
+      effectiveTier: "off",
+      configuredTier: "off",
+      lockedBy: "environment",
+      lockDetail: "the Nix package",
+    };
+    export const layer = Layer.succeed(
       AnalyticsService,
       AnalyticsService.of({
-        record: () => Effect.void,
+        status: Effect.succeed(strippedStatus),
+        statusChanges: Stream.concat(Stream.succeed(strippedStatus), Stream.never),
+        record: () => Effect.succeed(false),
+        recordError: () => Effect.succeed(false),
+        setTier: () =>
+          Effect.fail(
+            new TelemetryLockedError({
+              lockedBy: "environment",
+              lockDetail: "the Nix package",
+              effectiveTier: "off",
+            }),
+          ),
         flush: Effect.void,
         recordOwners: () => Effect.void,
+        watchOwners: () => Effect.void,
       }),
     );'
     substituteInPlace apps/server/src/serverRuntimeStartup.ts \
