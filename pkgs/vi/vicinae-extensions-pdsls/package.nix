@@ -1,12 +1,12 @@
 { makeVicinaeExtension, fetchFromGitHub }:
 makeVicinaeExtension {
   extName = "pdsls";
-  version = "0-unstable-2026-12-31";
+  version = "0-unstable-2027-01-01";
 
   src = fetchFromGitHub {
     owner = "raycast";
     repo = "extensions";
-    rev = "9b3ba71d9b154b2a312b5b1caeddcd44813ef05f";
+    rev = "c9d1625013a1129e05f8044d13844da328b5fb96";
     hash = "sha256-eLr/diRl5Umgnjadtcqbzw88mGyeuuXCyeKJRsNRNKk=";
     sparseCheckout = [ "/extensions/pdsls" ];
   };
