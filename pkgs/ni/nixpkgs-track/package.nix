@@ -8,13 +8,13 @@
 }:
 rustPlatform.buildRustPackage {
   pname = "nixpkgs-track";
-  version = "0.6.0-unstable-2026-11-01";
+  version = "0.6.0-unstable-2027-01-01";
 
   src = fetchFromGitHub {
     owner = "uncenter";
     repo = "nixpkgs-track";
-    rev = "ec171f87bd6e557cb9cc5a69306bc102e4997f4a";
-    hash = "sha256-K9wmNRKa2aeM/Q5IkMPQa2LNcqN3RB/GnPq4ApmnjlU=";
+    rev = "e4d6f95d42f5cb6b5b0a0ab2b1435dd71a6f3dc4";
+    hash = "sha256-fdiIoHMcT0JF4oW/p+z7y3hfJyfIN293OrQZBIbqk6U=";
   };
 
   cargoHash = "sha256-zvK+/924I8iawpKRSiDhwyoYet/qXpL0Z1lUAYk41TQ=";
